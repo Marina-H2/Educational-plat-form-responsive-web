@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centered Navbar with Bootstrap 5</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" >
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+
+</head>
+<body>
+    <div>
+        <!-- Header (left-aligned) -->
+    <header class="container py-3">
+        <div class="d-flex align-items-center">
+            <!-- Logo and Name -->
+            <div class="d-flex align-items-center me-3">
+                <img src="image/logo.jpg" style="margin-bottom: 14px;" alt="Logo" height="40" class="me-2">
+                <h1 class="h5 mb-0" style="color: rgb(29, 208, 221);" href="Education.html">Education.com</h1>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="search-container flex-grow-1 me-3">
+                <i class="fas fa-search search-icon"></i>
+                <input type="search" class="form-control" placeholder="Search...">
+            </div>
+            
+            <!-- Login/Signup Buttons -->
+            <div class="d-flex">
+                <button class="btn btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#loginModal" style="color: rgb(14, 116, 134);background-color: rgb(255, 255, 255);border-color: rgb(255, 255, 255);">Login</button>
+                <button class="btn btn-primary px-4 " style="border-radius: 20px; background-color: rgb(26, 181, 192);border-color:rgb(26, 181, 192);" data-bs-toggle="modal" data-bs-target="#signupModal">Sign Up</button>
+        </div>
+    </header>
+       <!-- Login Modal -->
+       <div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="loginModalLabel">Login to Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label for="loginEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="loginEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="loginPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="rememberMe">
+                            <label class="form-check-label" for="rememberMe">Remember me</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                    <div class="text-center mt-3">
+                        <a href="#" class="text-decoration-none">Forgot password?</a>
+                    </div>
+                    <hr>
+                    <div class="text-center">
+                        <p>Don't have an account? <a href="#" class="text-decoration-none" data-bs-toggle="modal" data-bs-target="#signupModal" data-bs-dismiss="modal">Sign up</a></p>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 justify-content-between">
+                    <button class="btn btn-facebook d-flex align-items-center justify-content-center">
+                        <img src="https://img.icons8.com/color/16/000000/facebook.png" class="me-2"> Sign in with Facebook
+                    </button>
+                    <button class="btn btn-google d-flex align-items-center justify-content-center">
+                        <img src="https://img.icons8.com/color/16/000000/google-logo.png" class="me-2"> Sign in with Google
+                    </button>
+                </div>
+    
+            </div>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal fade "  id="signupModal" tabindex="-1" aria-labelledby="signupModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="signupModalLabel">Create Your Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="signupForm">
+                        <div class="mb-3">
+                            <label for="signupName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="signupName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupEmail" class="form-label">Email address</label>
+                            <input type="email" class="form-control" id="signupEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupPassword" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="signupPassword" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="signupConfirmPassword" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control" id="signupConfirmPassword" required>
+                        </div>
+                        <div class="mb-3 form-check">
+                            <input type="checkbox" class="form-check-input" id="agreeTerms" required>
+                            <label class="form-check-label" for="agreeTerms">I agree to the <a href="#" class="text-decoration-none">Terms of Service</a> and <a href="#" class="text-decoration-none">Privacy Policy</a></label>
+                        </div>
+                        <button type="submit" class="btn btn-primary " >Sign Up</button>
+                    </form>
+                    <hr>
+                    <div class="text-center">
+                        <p>Already have an account? <a href="#" class="text-decoration-none" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="modal">Log in</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    <!-- Centered Navigation Bar -->
+    <div class="navbar navbar-expand-lg navbar-light bg-white navbar-centered">
+        <div class="container">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCentered">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarCentered">
+                <ul class="navbar-nav">
+                    <!-- Subjects Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="subjectsDropdown" role="button" data-bs-toggle="dropdown">
+                            Subjects 
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="math.html">Maths</a>
+                                <ul class="dropdown-menu p-3" style="min-width: 600px;"> <!-- Set width for better spacing -->
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-3">
+                                                <li><a class="dropdown-item" href="#">Alphabet</a></li>
+                                                <li><a class="dropdown-item" href="#">Phonics</a></li>
+                                                <li><a class="dropdown-item" href="#">Reading</a></li>
+                                                <li><a class="dropdown-item" href="#">Writing</a></li>
+                                                <li><a class="dropdown-item" href="#">Grammar</a></li>
+                                                <li><a class="dropdown-item" href="#">Spelling</a></li>
+                                            </div>
+                                            <div class="col-3">
+                                                <li><a class="dropdown-item" href="#">Numbers</a></li>
+                                                <li><a class="dropdown-item" href="#">Shapes</a></li>
+                                                <li><a class="dropdown-item" href="#">Fractions</a></li>
+                                                <li><a class="dropdown-item" href="#">Measurements</a></li>
+                                                <li><a class="dropdown-item" href="#">Time</a></li>
+                                                <li><a class="dropdown-item" href="#">Money</a></li>
+                                            </div>
+                                            <div class="col-3">
+                                                <li><a class="dropdown-item" href="#">Addition</a></li>
+                                                <li><a class="dropdown-item" href="#">Subtraction</a></li>
+                                                <li><a class="dropdown-item" href="#">Multiplication</a></li>
+                                                <li><a class="dropdown-item" href="#">Division</a></li>
+                                                <li><a class="dropdown-item" href="#">Decimals</a></li>
+                                                <li><a class="dropdown-item" href="#">Percentage</a></li>
+                                            </div>
+                                            <div class="col-3">
+                                                <li><a class="dropdown-item" href="#">Algebra</a></li>
+                                                <li><a class="dropdown-item" href="#">Geometry</a></li>
+                                                <li><a class="dropdown-item" href="#">Statistics</a></li>
+                                                <li><a class="dropdown-item" href="#">Probability</a></li>
+                                                <li><a class="dropdown-item" href="#">Graphs</a></li>
+                                                <li><a class="dropdown-item" href="#">Equations</a></li>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ul>
+                            </li>
+                            
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="English language Arts.html">English Language Arts</a>
+                                <ul class="dropdown-menu p-3" style="min-width: 400px;"> <!-- Adjust width for spacing -->
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <li><a class="dropdown-item" href="#">Alphabet</a></li>
+                                                <li><a class="dropdown-item" href="#">Phonics</a></li>
+                                                <li><a class="dropdown-item" href="#">Reading</a></li>
+                                            </div>
+                                            <div class="col-6">
+                                                <li><a class="dropdown-item" href="#">Writing</a></li>
+                                                <li><a class="dropdown-item" href="#">Grammar</a></li>
+                                                <li><a class="dropdown-item" href="#">Vocabulary</a></li>
+                                            </div>
+                                            <div class="col-6">
+                                                <li><a class="dropdown-item" href="#">Alphabet</a></li>
+                                                <li><a class="dropdown-item" href="#">Phonics</a></li>
+                                                <li><a class="dropdown-item" href="#">Reading</a></li>
+                                            </div>
+                                            <div class="col-6">
+                                                <li><a class="dropdown-item" href="#">Writing</a></li>
+                                                <li><a class="dropdown-item" href="#">Grammar</a></li>
+                                                <li><a class="dropdown-item" href="#">Vocabulary</a></li>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </ul>
+                            </li>
+                            
+                            <li><hr class="dropdown-divider"></li>
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="scince.html">Science</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">Physical Science</a></li>
+                                    <li><a class="dropdown-item" href="#">Life Science</a></li>
+                                    <li><a class="dropdown-item" href="#">Earth Science</a></li>
+                                    <li><a class="dropdown-item" href="#">Engineering</a></li>
+                                    <li><a class="dropdown-item" href="#">Computer Science</a></li>
+                                    <li><a class="dropdown-item" href="#">Writing</a></li>
+                                    <li><a class="dropdown-item" href="#">Grammar</a></li>
+                                </ul>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="social studies.html">Social Studies</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#">History</a></li>
+                                    <li><a class="dropdown-item" href="#">Geography</a></li>
+                                    <li><a class="dropdown-item" href="#">Civics</a></li>
+                                    <li><a class="dropdown-item" href="#">Economics</a></li>
+                                    <li><a class="dropdown-item" href="#">Culture</a></li>
+                                </ul>
+                            </li>
+                              <!-- foreign Dropdown -->
+                            <li><hr class="dropdown-divider"></li>
+                            <li class="dropdown-submenu">
+                                <a class="dropdown-item dropdown-toggle" href="English language Arts.html">English Language Arts</a>
+                                <ul class="dropdown-menu p-3" style="min-width: 400px;"> <!-- Adjust width for spacing -->
+                                    <div class="container">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <li><a class="dropdown-item" href="#">Alphabet</a></li>
+                                                <li><a class="dropdown-item" href="#">Phonics</a></li>
+                                                <li><a class="dropdown-item" href="#">Reading</a></li>
+                                            </div>
+                                            <div class="col-6">
+                                                <li><a class="dropdown-item" href="#">Writing</a></li>
+                                                <li><a class="dropdown-item" href="#">Grammar</a></li>
+                                                <li><a class="dropdown-item" href="#">Vocabulary</a></li>
+                                            </div>
+                                            <div class="col-6">
+                                                <li><a class="dropdown-item" href="#">Alphabet</a></li>
+                                                <li><a class="dropdown-item" href="#">Phonics</a></li>
+                                                <li><a class="dropdown-item" href="#">Reading</a></li>
+                                            </div>
+                                            
+                                        </div>
+                                    </div>
+                                </ul>
+                            </li>
+                            
+                        </ul>
+                    </li>
+                    <!-- Grades Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="gradesDropdown" role="button" data-bs-toggle="dropdown">
+                            Grades
+                        </a>
+                        <ul class="dropdown-menu p-3" style="min-width: 400px;"> <!-- Adjust width for spacing -->
+                            <div class="container">
+                                <div class="row">
+                                    <!-- Left Column: Pre-K, 1st, 3rd, 5th, 7th -->
+                                    <div class="col-6">
+                                        <li><a class="dropdown-item" href="#">Pre-K</a></li>
+                                        <li><a class="dropdown-item" href="#">1st Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">3rd Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">5th Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">7th Grade</a></li>
+                                    </div>
+                                    <!-- Right Column: Kindergarten, 2nd, 4th, 6th, 8th -->
+                                    <div class="col-6">
+                                        <li><a class="dropdown-item" href="#">Kindergarten</a></li>
+                                        <li><a class="dropdown-item" href="#">2nd Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">4th Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">6th Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">8th Grade</a></li>
+                                    </div>
+                                </div>
+                            </div>
+                        </ul>
+                    </li>
+
+                    
+                      <!-- worksheet Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="gradesDropdown" role="button" data-bs-toggle="dropdown">
+                            worksheets
+                        </a>
+                        <ul class="dropdown-menu p-3" style="min-width: 400px;"> <!-- Adjust width for spacing -->
+                            <div class="container">
+                                <div class="row">
+                                    <!-- Left Column: Pre-K, 1st, 3rd, 5th, 7th -->
+                                    <div class="col-6">
+                                        <li><a class="dropdown-item" href="#">Pre-K</a></li>
+                                        <li><a class="dropdown-item" href="#">1st Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">3rd Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">5th Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">7th Grade</a></li>
+                                    </div>
+                                    <!-- Right Column: Kindergarten, 2nd, 4th, 6th, 8th -->
+                                    <div class="col-6">
+                                        <li><a class="dropdown-item" href="#">Kindergarten</a></li>
+                                        <li><a class="dropdown-item" href="#">2nd Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">4th Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">6th Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">8th Grade</a></li>
+                                    </div>
+                                </div>
+                            </div>
+                        </ul>
+                    </li>
+
+                        <!-- games Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="gradesDropdown" role="button" data-bs-toggle="dropdown">
+                        games
+                        </a>
+                        <ul class="dropdown-menu p-3" style="min-width: 400px;"> <!-- Adjust width for spacing -->
+                            <div class="container">
+                                <div class="row">
+                                    <!-- Left Column: Pre-K, 1st, 3rd, 5th, 7th -->
+                                    <div class="col-6">
+                                        <li><a class="dropdown-item" href="#">Pre-K</a></li>
+                                        <li><a class="dropdown-item" href="#">1st Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">3rd Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">5th Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">7th Grade</a></li>
+                                    </div>
+                                    <!-- Right Column: Kindergarten, 2nd, 4th, 6th, 8th -->
+                                    <div class="col-6">
+                                        <li><a class="dropdown-item" href="#">Kindergarten</a></li>
+                                        <li><a class="dropdown-item" href="#">2nd Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">4th Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">6th Grade</a></li>
+                                        <li><a class="dropdown-item" href="#">8th Grade</a></li>
+                                    </div>
+                                </div>
+                            </div>
+                        </ul>
+                    </li>
+
+                    <!-- Additional Nav Items -->
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="gradesDropdown" role="button" data-bs-toggle="dropdown">
+                            More resource
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Pre-K</a></li>
+                            <li><a class="dropdown-item" href="#">Kindergarten</a></li>
+                            <li><a class="dropdown-item" href="#">1st Grade</a></li>
+                            <li><a class="dropdown-item" href="#">2nd Grade</a></li>
+                            <li><a class="dropdown-item" href="#">3rd Grade</a></li>
+                            <li><a class="dropdown-item" href="#">4th Grade</a></li>
+                            <li><a class="dropdown-item" href="#">5th Grade</a></li>
+                            <li><a class="dropdown-item" href="#">6th Grade</a></li>
+                            <li><a class="dropdown-item" href="#">7th Grade</a></li>
+                            <li><a class="dropdown-item" href="#">8th Grade</a></li>
+                        </ul>
+                    </li>
+
+                    
+                   
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">About Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    </div>
+        <!-- Hero Section -->
+        <section class="hero-section d-flex justify-content-center">
+            <div class="hero-overlay"></div>
+            <div class="container hero-content">
+                <h1 class="hero-title ">Unlock Every Student’s True Potential</h1>
+                <div class="hero-text">
+                    <p class="lead">Access unlimited learning resources with guided lessons, progress tracking, and more. Access unlimited learning resources with guided less Access unlimited learning resources with guided less v Access unlimited learning resources with guided less v</p>
+                    <a href="#" class="btn btn-primary btn-lg  fw-bold text-white"  data-bs-toggle="modal" data-bs-target="#signupModal" style="border-radius:50px; padding-left:13%; padding-right: 13%; color: rgb(6, 75, 139);">Join for free</a>
+                </div>
+            </div>
+        </section>
+
+            <!-- Features Section -->
+            <section class="features-section py-5">
+                <div class="container text-center">
+                    <h1 class="mb-3">Explore the Learning Library</h1>
+                    <p class="mb-4">Access thousands of expert-designed learning resources to support every learner.</p>
+                    
+                    <button class="btn btn-primary btn-lg fw-bold text-white" style="border-radius:50px; padding-left:9%; padding-right: 9%; color: rgb(58, 87, 139);">Right dive in</button>
+                </div>
+            </section>
+    <!-- Popular Resources -->
+    <section class="popular-resources py-5 bg-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h2 class="card-title mb-5" style="color:rgb(22, 222, 248);"><img src="../image/1.png" alt="Icon"  style="height:4em; margin-right:0.0em;">lesson plans</h5>
+                            <p class="card-text mb-5 fs-4">Addition, subtraction, multiplication and more.Transform study time into an adventure! Sharpen math fluency and learn letters with immersive games like Flipping Pancakes Fractions and Irregular Nouns Ski Race.</p>
+                            <a href="#" class="btn btn-primary color-white" style="border-radius:30px; padding-left:10%; padding-right: 10%;  color: rgb(58, 87, 139);">View All</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h2 class="card-title mb-5" style="color:rgb(22, 222, 248);"><img src="../image/2.png" alt="Icon"  style="height:4em; margin-right:0.0em;">Reading Worksheets</h2>
+                            <p class="card-text mb-5 fs-4">Phonics, comprehension and vocabulary.Transform study time into an adventure! Sharpen math fluency and learn letters with immersive games like Flipping Pancakes Fractions and Irregular Nouns Ski Race.</p>
+                            <a href="#" class="btn btn-primary color-white" style="border-radius:30px; padding-left:10%; padding-right: 10%;color: rgb(58, 87, 139)">View All</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h2 class="card-title mb-5" style="color:rgb(22, 222, 248);"><img src="../image/3.png" alt="Icon"  style="height:4em; margin-right:0.0em;">Science Activities</h2>
+                            <p class="card-text mb-5 fs-4">Hands-on experiments and projectsTransform study time into an adventure! Sharpen math fluency and learn letters with immersive games like Flipping Pancakes Fractions and Irregular Nouns Ski Race..</p>
+                            <a href="#" class="btn btn-primary color-white" style="border-radius:30px; padding-left:10%; padding-right: 10%; color: rgb(58, 87, 139);">View All</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h2 class="card-title mb-5" style="color:rgb(22, 222, 248);"><img src="../image/4.png" alt="Icon"  style="height:4em; margin-right:0.0em;">Craft Ideas</h5>
+                            <p class="card-text mb-5 fs-4">Creative projects for all ages. Transform study time into an adventure! Sharpen math fluency and learn letters with immersive games like Flipping Pancakes Fractions and Irregular Nouns Ski Race.</p>
+                            <a href="#" class="btn btn-primary color-white" style="border-radius:30px; padding-left:10%; padding-right: 10%; color: rgb(52, 77, 124)">View All</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+
+<div class="premium-section" style="background-color: burlywood;">
+    <div class="page-width" style="align-items: center;">
+        <h2 style="align-items: center;">Unlock every student's true potential</h2>
+        <div class="highlight subtitle">
+            A premium membership gives you unlimited access to all of Education.com's resources and tools like playlists of guided lessons, progress insights for each student, and more!
+        </div>
+        <div class="premium-info">
+            <div class="spacer"></div>
+            <div class="premium-description" style="align-items: center;">
+                
+                <div class="progressTracker">
+                    <h4>Guided lessons</h4>
+                    <div class="highlight">Follow our expertly-designed pathways of fun games that help learners practice and build upon skills in math, reading, writing, and typing!</div>
+                </div>
+                <img class="premimum-full large" style="width: 500px; align-items: center;" src="https://cdn.education.com/files/static/homepage/summer-2024/PremiumContent.png">
+                
+                <div class="guidedLessons">
+                    <h4>Support for individual learners</h4>
+                    <div class="highlight">Create assignments for individual learners, an entire household, or a classroom–with insights to celebrate each student's achievements and milestones</div>
+                </div>
+            </div>
+            <div class="spacer"></div>
+        </div>
+        <a class="btn btn-primary btn-lg" href="/pricing/">Learn more</a>
+    </div>
+</div>
+
+
+<!--section promotion-->
+<section class="features-section py-5">
+    <div class="container text-center">
+        <h1 class="mb-3">Education.com for schools and districts</h1>
+        <p class="mb-4">Our comprehensive, standards-aligned supplemental program empowers school administrators and teachers to help students build essential skills in math, reading, writing, science, social studies, and more.</p>
+        
+        <button class="btn btn-primary btn-lg fw-bold text-white" style="border-radius:50px; padding-left:9%; padding-right: 9%; color: rgb(58, 87, 139);">Find out more</button>
+    </div>
+</section>
+
+
+<!--last section-->
+<section class="last-section d-flex justify-content-center">
+    <div class="last-overlay"></div>
+    <div class="container last-content">
+        <h1 class="last-title ">Get access today!</h1>
+        <div class="last-text">
+            <a href="#" class="btn btn-primary btn-lg  fw-bold text-white"  style="border-radius:50px; padding-left:13%; padding-right: 13%; color: rgb(6, 75, 139);">Join for free</a>
+        </div>
+    </div>
+</section>
+
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white py-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-3 mb-4">
+                        <h5>Education.com</h5>
+                        <p>Providing educational resources for parents, teachers, and homeschoolers since 2006.</p>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <h5>Resources</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="text-white text-decoration-none">Worksheets</a></li>
+                            <li><a href="#" class="text-white text-decoration-none">Games</a></li>
+                            <li><a href="#" class="text-white text-decoration-none">Activities</a></li>
+                            <li><a href="#" class="text-white text-decoration-none">Lesson Plans</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <h5>Support</h5>
+                        <ul class="list-unstyled">
+                            <li><a href="#" class="text-white text-decoration-none">Help Center</a></li>
+                            <li><a href="#" class="text-white text-decoration-none">Contact Us</a></li>
+                            <li><a href="#" class="text-white text-decoration-none">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <h5>Connect</h5>
+                        <div class="social-icons">
+                            <a href="#" class="text-white me-2"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="text-white me-2"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="text-white me-2"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="text-white me-2"><i class="fab fa-pinterest"></i></a>
+                        </div>
+                        <div class="mt-3">
+                            <p>Subscribe to our newsletter</p>
+                            <div class="input-group">
+                                <input type="email" class="form-control" placeholder="Your email">
+                                <button class="btn btn-primary" type="button">Subscribe</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <hr class="my-4 bg-secondary">
+                <div class="row">
+                    <div class="col-md-6">
+                        <p class="mb-0">&copy; 2023 Education.com Clone. All rights reserved.</p>
+                    </div>
+                    <div class="col-md-6 text-md-end">
+                        <a href="#" class="text-white text-decoration-none me-3">Privacy Policy</a>
+                        <a href="#" class="text-white text-decoration-none me-3">Terms of Service</a>
+                        <a href="#" class="text-white text-decoration-none">Cookie Policy</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js" 
+    scr="script/script.js" 
+    scr="script/bootstrap.bundle.min.js">
+    </script>
+</body>
+</html>
